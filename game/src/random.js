@@ -15,8 +15,3 @@ export function createRandom(seed) {
 export function range(random, min, max) {
   return min + random() * (max - min);
 }
-
-/** Pick one element of `items` from `random`. */
-export function pick(random, items) {
-  return items[Math.floor(random() * items.length)];
-}

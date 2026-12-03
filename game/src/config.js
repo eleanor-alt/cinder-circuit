@@ -54,9 +54,6 @@ export const CARS = [
   },
 ];
 
-// Rivals always fill the grid: the player takes one car, the other three race.
-export const RIVAL_IDS = ['vela', 'kestrel', 'mammoth', 'wisp'];
-
 // Off the asphalt the car loses drive and slides: the price of missing a
 // braking point.
 export const OFFTRACK_TOP_SPEED = 250;

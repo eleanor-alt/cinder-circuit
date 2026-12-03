@@ -75,9 +75,9 @@ race.paused = false;
 
 function runShot(name) {
   const scene = stageShot(name, race);
+  const renderer = createRenderer(canvas);
   let painted = 0;
   function paint() {
-    const renderer = createRenderer(canvas);
     renderer.draw(race, bestLap);
     painted += 1;
     if (painted < 2) requestAnimationFrame(paint);

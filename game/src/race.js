@@ -12,7 +12,7 @@ import {
 } from './config.js';
 import { createCar, driveRival, separateCars, stepCar } from './car.js';
 import {
-  SAMPLE_COUNT, TRACK_LENGTH, headingAt, pointAt, sAt,
+  SAMPLE_COUNT, TRACK_LENGTH,
 } from './track.js';
 
 export const PHASE_TITLE = 'title';
@@ -51,7 +51,6 @@ export function createRace(random, playerCarId) {
     const gridIndex = (startSample - GRID_SAMPLES_BEHIND[slot] + SAMPLE_COUNT) % SAMPLE_COUNT;
     const lateral = GRID_LATERAL[slot];
     const car = createCar(defs[slot], gridIndex, lateral);
-    car.lapStartDistance = sAt(gridIndex);
     cars.push(car);
   }
 
@@ -70,8 +69,6 @@ export function createRace(random, playerCarId) {
     results: null,
     skids: [],
     particles: [],
-    // The player's last lap distance, for spotting the start-line crossing.
-    previousDistance: cars[0].lapDistance,
     message: '',
     messageTime: 0,
   };
@@ -113,7 +110,6 @@ export function startCountdown(race) {
   race.lapTimes = [];
   race.bestLap = null;
   race.results = null;
-  race.previousDistance = playerCar(race).lapDistance;
 }
 
 /** The race is on: green light, clock running. */
@@ -276,9 +272,4 @@ export function playerLap(race) {
 /** The player's position, 1-based. */
 export function playerPosition(race) {
   return race.positions.indexOf(race.playerIndex) + 1;
-}
-
-/** The grid's starting point and heading, for the camera on the title screen. */
-export function gridSpot() {
-  return { x: pointAt(0)[0], y: pointAt(0)[1], angle: headingAt(0) };
 }

@@ -40,7 +40,6 @@ export function createCar(def, gridIndex, lateral) {
     sample: gridIndex,
     lapDistance: sAt(gridIndex),
     lap: 0,
-    lapStartDistance: 0,
     finished: false,
     finishTime: null,
     offTrack: false,

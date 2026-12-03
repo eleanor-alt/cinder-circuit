@@ -60,6 +60,3 @@ export function stageShot(name, race) {
   }
   return { phase: race.phase === PHASE_FINISHED ? PHASE_FINISHED : PHASE_RACING };
 }
-
-/** The scenes the kit's shots.json asks for, in order. */
-export const SHOT_NAMES = ['start', 'play', 'end'];

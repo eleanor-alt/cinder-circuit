@@ -111,11 +111,6 @@ export function nearestSample(x, y, hint) {
   };
 }
 
-/** True when (x, y) is on the asphalt (within half the track width). */
-export function onTrack(x, y, hint) {
-  return nearestSample(x, y, hint).distance <= TRACK_WIDTH / 2;
-}
-
 /** The world-space bounds of the whole circuit, for the camera and minimap. */
 export function trackBounds() {
   let minX = Infinity;
